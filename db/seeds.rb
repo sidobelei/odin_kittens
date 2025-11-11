@@ -7,3 +7,7 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+[ "Zero", "Morticia", "Leopold Butterscotch", "Tin Foil", "Horchata" ].each do |kitten|
+  Kitten.find_or_create_by!(name: kitten, age: rand(1..14), cuteness: rand(1..10), softness: rand(1..10))
+end

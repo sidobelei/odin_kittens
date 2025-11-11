@@ -1,0 +1,18 @@
+<h1>Kittens API</h1>
+
+<% @kittens.each do |kitten| %>
+    <div>
+        <li>
+            Name: <%= link_to kitten.name, kitten_url(kitten) %>
+        </li>
+        <li>
+            <%= "Age: #{kitten.age} months" %>
+        </li>
+        <li>
+            <%= "Cuteness: #{kitten.cuteness}" %>
+        </li>
+        <li>
+            <%= "Softness: #{kitten.softness}" %>
+        </li>
+    </div><br>
+<% end %>
