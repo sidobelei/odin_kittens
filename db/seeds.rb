@@ -9,5 +9,5 @@
 #   end
 
 [ "Zero", "Morticia", "Leopold Butterscotch", "Tin Foil", "Horchata" ].each do |kitten|
-  Kitten.find_or_create_by!(name: kitten, age: rand(1..14), cuteness: rand(1..10), softness: rand(1..10))
+  Kitten.find_or_create_by!(name: kitten, age: rand(12), cuteness: rand(1..10), softness: rand(1..10))
 end
