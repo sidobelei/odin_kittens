@@ -1,15 +1,37 @@
+<style>
+    .field_with_errors{
+        display: inline;
+    }
+
+    .error {
+        display: block;
+        color: red;
+    }
+</style>
+
 <%= form_with model: @kitten do |form|  %>
     <%= form.label :name, "Name: " %>
-    <%= form.text_field :name %><br><br>
+    <%= form.text_field :name %>
+    <% if @kitten.errors[:name].any? %>
+        <span class="error"><%= @kitten.errors[:name].first %></span>
+    <% end %>
 
-    <%= form.label :age, "Age: " %>
-    <%= form.text_field :age %> months<br><br>
+    <br><br><%= form.label :age, "Age: " %>
+    <%= form.text_field :age %> months
+    <% if @kitten.errors[:age].any? %>
+        <span class="error"><%= @kitten.errors[:age].first %></span>
+    <% end %>
 
-    <%= form.label :cuteness, "Cuteness: "  %>
-    <%= form.select :cuteness, [*1..10], include_blank: true %> / 10<br><br>
+    <br><br><%= form.label :cuteness, "Cuteness: "  %>
+    <%= form.select :cuteness, [*1..10], include_blank: true %> / 10    
+    <% if @kitten.errors[:cuteness].any? %>
+        <span class="error"><%= @kitten.errors[:cuteness].first %></span>
+    <% end %>
 
-    <%= form.label :softness, "Softness: " %>
-    <%= form.select :softness, [*1..10], include_blank: true %> / 10<br><br>
-
-    <%= form.submit%>
+    <br><br><%= form.label :softness, "Softness: " %>
+    <%= form.select :softness, [*1..10], include_blank: true %> / 10
+    <% if @kitten.errors[:softness].any? %>
+        <span class="error"><%= @kitten.errors[:softness].first %></span>
+    <% end %>
+    <br><br><%= form.submit%>
 <% end %>
