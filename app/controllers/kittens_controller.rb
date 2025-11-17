@@ -1,5 +1,5 @@
 class KittensController < ApplicationController
-  before_action :set_kitten, only: %i[ show ]
+  before_action :set_kitten, only: %i[ show edit update ]
 
   def index
     @kittens = Kitten.all
@@ -21,10 +21,15 @@ class KittensController < ApplicationController
     end
   end
 
-  def update
+  def edit
   end
 
-  def edit
+  def update
+    if @kitten.update(kitten_params)
+      redirect_to @kitten
+    else
+      render :edit, status: :unprocessable_entity
+    end
   end
 
   def destroy
