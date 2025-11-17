@@ -1,5 +1,5 @@
 class KittensController < ApplicationController
-  before_action :set_kitten, only: %i[ show edit update ]
+  before_action :set_kitten, only: %i[ show edit update destroy ]
 
   def index
     @kittens = Kitten.all
@@ -33,6 +33,8 @@ class KittensController < ApplicationController
   end
 
   def destroy
+    @kitten.destroy
+    redirect_to kittens_path
   end
 
   private

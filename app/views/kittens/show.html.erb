@@ -14,4 +14,5 @@
     <%= "Softness: #{@kitten.softness}" %>
 </li><br>
 
-<%= link_to "Edit Kitten", edit_kitten_path(@kitten) %> 
+<li><%= link_to "Edit Kitten", edit_kitten_path(@kitten) %></li>
+<li><%= link_to "Delete Kitten", @kitten, data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %></li>
