@@ -1,4 +1,26 @@
+<style>
+    .alert {
+        background-color: #fadedeff;
+        margin: auto;
+        width: 50%;
+        padding: 5px 10px 10px 10px;
+        border-radius: 5px;
+        border-left: 5px solid red;
+
+    }
+    .alert-heading {
+        margin-bottom: 0;
+    }
+</style>
+
 <%= link_to "Home", root_path %>
+
+<% if flash[:alert] %>
+    <div class="alert"> 
+        <h4 class="alert-heading">Error</h4>
+        <%= flash[:alert] %> 
+    </div>
+<% end %>
 
 <h1>Update Kitten Information</h1>
 <%= render "form_kitten" %>

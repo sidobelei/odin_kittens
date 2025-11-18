@@ -1,4 +1,25 @@
+<style>
+    .notice {
+        background-color: #B8FFB4;
+        margin: auto;
+        width: 50%;
+        padding: 5px 10px 10px 10px;
+        border-radius: 5px;
+        border-left: 5px solid green;
+    }
+    .notice-title {
+        margin-bottom: 0;
+    }
+</style>
+
 <%= link_to "Home", root_path %>
+
+<% if flash[:notice] %>
+    <div class="notice"> 
+        <h4 class="notice-title">Success</h4>
+        <%= flash[:notice] %> 
+    </div>
+<% end %>
 
 <h1>
     <%= @kitten.name %>
